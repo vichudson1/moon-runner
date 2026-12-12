@@ -45,12 +45,19 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
   }
   
   func applicationDidEnterBackground(_ application: UIApplication) {
+		pretty_function()
+
     CoreDataStack.saveContext()
   }
   
   func applicationWillTerminate(_ application: UIApplication) {
+		pretty_function()
     CoreDataStack.saveContext()
   }
   
+//	func application(_ application: UIApplication,
+//									 didDiscardSceneSessions sceneSessions: Set<UISceneSession>) {
+//		pretty_function()
+//	}
 }
 

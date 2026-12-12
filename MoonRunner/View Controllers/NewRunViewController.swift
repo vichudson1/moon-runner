@@ -88,6 +88,7 @@ class NewRunViewController: UIViewController {
   }
 	
 	override func viewWillDisappear(_ animated: Bool) {
+		pretty_function()
 		super.viewWillDisappear(animated)
 		timer?.invalidate()
 		locationManager.stopUpdatingLocation()
@@ -182,11 +183,15 @@ class NewRunViewController: UIViewController {
 	}
 	
 	func eachSecond() {
+		print(#function)
+
 //		seconds += 1
 		updateDisplay()
 	}
 	
 	private func updateDisplay() {
+		print(#function)
+
 		let formattedDistance = FormatDisplay.distance(distance)
 		let formattedTime = FormatDisplay.time(seconds)
 //		let formattedPace = FormatDisplay.pace(distance: distance,
@@ -241,16 +246,17 @@ extension NewRunViewController: SegueHandlerType {
 extension NewRunViewController: CLLocationManagerDelegate {
 	
 	func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+		pretty_function()
 		for newLocation in locations {
 			let howRecent = newLocation.timestamp.timeIntervalSinceNow
 			guard newLocation.horizontalAccuracy < 20 && abs(howRecent) < 10 else {
-//				print("Rejecting bad location.")
+				print("Rejecting bad location.")
 				continue
 				
 			}
 			
 			guard !findingIntialLocation else {
-//				print("Found Initial Location.")
+				print("Found Initial Location.")
 
 				findingIntialLocation = false
 				locationManager.stopUpdatingLocation()

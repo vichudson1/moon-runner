@@ -45,12 +45,18 @@ class CoreDataStack {
   static var context: NSManagedObjectContext { return persistentContainer.viewContext }
   
   class func saveContext () {
-    let context = persistentContainer.viewContext
+		pretty_function()
+		
+		print("Obtaining Context")
+		
+//    let context = persistentContainer.viewContext
     
+		print("Context Obtained")
+		
     guard context.hasChanges else {
-      return
+      return print("No Changes To Save")
     }
-    
+    print("Attempting to save Changes")
     do {
       try context.save()
     } catch {
